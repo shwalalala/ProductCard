@@ -3,11 +3,27 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import AppCard from './AppCard';
+import figurine from './images/figurine.jpg';
+import MoreApp from './MoreApp';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    {/* <AppCard
+    pName="Frieren Figurine"
+    imgSrc={figurine}
+    price="5,000.00"/>
+    
+    <AppCard
+    pName="Frieren Figurine"
+    imgSrc={figurine}
+    price="5,000.00"/>
+    <AppCard
+    pName="Frieren Figurine"
+    imgSrc={figurine}
+    price="5,000.00"/> */}
+    <MoreApp />
   </React.StrictMode>
 );
 
