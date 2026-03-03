@@ -7,12 +7,12 @@ export default function MoreApp(){
     const [studentList, setStudentList] = useState([ //creates an array of students
         "Sheena", "John", "Doe" 
     ]);
-
     
     const printStudentList = studentList.map(stud => <p>{stud}</p>);
-    //this variable is a function that maps through the studentList array and returns a paragraph element for each student in the list. The map function takes each student (stud) and creates a new paragraph element with the student's name as its content. The resulting array of paragraph elements is stored in the printStudentList variable, which can be rendered in the JSX to display the list of students on the screen.
+    //this variable is a function that maps through the studentList array and returns a paragraph element for each student in the list.
     //map executes a code for each item in your array and returns a new array with the results. In this case, it creates a paragraph element for each student in the list.
 
+    //final code
     const [studentList2, setStudentList2] =useState([
         {id: 0, name: "Sheena", age: 20}, //one structure enclosed in one curly braces, and the whole array is enclosed in square brackets.
         {id: 1, name: "John", age: 21},
@@ -35,15 +35,36 @@ export default function MoreApp(){
         <StudentCard item={student} />
     )
 
-    const addToList = setStudetnList2([...studentList2, newStudent])
+    const [newStudent, setNewStudent] = useState({
+        id: studentCount, name: item.name, age: 18
+    })
+
+    const addToList = () => {
+        setStudentList2([...studentList2, newStudent]);
+        setStudentCount(studentCount + 1);
+    }
     // ... means a copy of the student list
 
-    return <>
-        {student}
-        <button onClick={() => setStudent("John")}>Change Name</button>
-        {printStudentCard}
+    const [sName, setSName] = useState("");
+    const [sAge, setSAge] = useState("");
 
-        <button onClick={}>AddStudent to the List</button>
+    const updateStudent =() => setNewStudent({id: studentCount, name:sName, age:sAge})
+    return <>
+        {/* {student}
+        <button onClick={() => setStudent("John")}>Change Name</button> */}
+        
+        <div style={{display:'flex', flexDirection: 'row', flexWrap: 'wrap'}}>
+        {printStudentCard}
+        </div>  
+
+        <input placeholder="name" onChange = {()=>setNewStudent}></input>
+        <input placeholder="age" onChange = {()=>setNewStudent}></input>
+
+        <button onClick={addToList}>AddStudent to the List</button>
 
     </>
 }
+
+//understand how states works, how it is initialized and how it is updated. 
+//Understand how to use map function to render a list of items. Understand how to pass props to a child component. 
+// Understand how to use useState hook to manage state in a functional component.

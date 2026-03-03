@@ -1,5 +1,10 @@
+import {useState} from 'react';
+
 export default function StudentCard({item}){
 //props is a general term 
+    const [count, setCount] = useState(0);
+    const updateCount =()=> setCount(count + 1);
+
 
     return <>
         <div style={{ backgroundColor: 'blue', 
@@ -9,6 +14,9 @@ export default function StudentCard({item}){
                             <p>Id: {item.id}</p>
                             <p>Name: {item.name}</p>
                             <p>Age: {item.age}</p>
-                        </div>
+
+                    <p> {count} </p>
+                <button onClick={updateCount}>Add Count</button>    
+        </div>
     </>
 }
